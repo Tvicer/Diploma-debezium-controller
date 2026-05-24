@@ -1,0 +1,29 @@
+spring:
+  app:
+    name: "Diploma-debezium-connector"
+
+    kafka:
+      bootstrap-servers: diploma-kafka:9092
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.apache.kafka.common.serialization.StringSerializer
+        acks: all
+      topic:
+        patroni-change: patroni-leader-change
+
+integration:
+  debezium:
+    url: localhost:8083
+
+  patroni:
+    name: test
+    nodes:
+      -
+        name: patroni1
+        host: host.docker.internal
+        port: 5433
+      -
+        name: patroni2
+        host: host.docker.internal
+        port: 5434
+
